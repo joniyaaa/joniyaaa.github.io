@@ -1,35 +1,21 @@
 const video = document.querySelector(".background-video");
-const toggle = document.querySelector("#background-toggle");
-const status = document.querySelector("#background-status");
-const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function stopBackground() {
-  video.pause();
-  video.hidden = true;
-  toggle.textContent = "Play background";
-}
+async function updateBackground() {
+  if (motionPreference.matches) {
+    video.pause();
+    video.hidden = true;
+    return;
+  }
 
-async function playBackground() {
-  status.textContent = "";
   video.muted = true;
   video.hidden = false;
   try {
     await video.play();
-    if (!video.paused) toggle.textContent = "Pause background";
-  } catch (error) {
-    stopBackground();
-    if (error.name !== "NotAllowedError" && error.name !== "AbortError") {
-      status.textContent = "Background video එක play කරන්න බැරි වුණා.";
-    }
+  } catch {
+    if (video.paused) video.hidden = true;
   }
 }
 
-toggle.hidden = false;
-toggle.addEventListener("click", () => {
-  if (video.hidden) playBackground();
-  else stopBackground();
-});
-motion.addEventListener("change", () => {
-  if (motion.matches) stopBackground();
-});
-if (!motion.matches) playBackground();
+motionPreference.addEventListener("change", updateBackground);
+updateBackground();
