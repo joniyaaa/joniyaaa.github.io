@@ -1,24 +1,35 @@
-const backgroundVideo = document.querySelector(".background-video");
-const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const video = document.querySelector(".background-video");
+const toggle = document.querySelector("#background-toggle");
+const status = document.querySelector("#background-status");
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function updateBackground() {
-  if (motionPreference.matches) {
-    backgroundVideo.pause();
-    backgroundVideo.hidden = true;
-    return;
-  }
-
-  backgroundVideo.src ||= "./background.mp4";
-  backgroundVideo.play().catch(() => {
-    backgroundVideo.hidden = true;
-  });
+function stopBackground() {
+  video.pause();
+  video.hidden = true;
+  toggle.textContent = "Play background";
 }
 
-backgroundVideo.addEventListener("playing", () => {
-  backgroundVideo.hidden = motionPreference.matches;
+async function playBackground() {
+  status.textContent = "";
+  video.muted = true;
+  video.hidden = false;
+  try {
+    await video.play();
+    if (!video.paused) toggle.textContent = "Pause background";
+  } catch (error) {
+    stopBackground();
+    if (error.name !== "NotAllowedError" && error.name !== "AbortError") {
+      status.textContent = "Background video එක play කරන්න බැරි වුණා.";
+    }
+  }
+}
+
+toggle.hidden = false;
+toggle.addEventListener("click", () => {
+  if (video.hidden) playBackground();
+  else stopBackground();
 });
-backgroundVideo.addEventListener("error", () => {
-  backgroundVideo.hidden = true;
+motion.addEventListener("change", () => {
+  if (motion.matches) stopBackground();
 });
-motionPreference.addEventListener("change", updateBackground);
-updateBackground();
+if (!motion.matches) playBackground();
