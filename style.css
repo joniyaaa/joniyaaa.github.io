@@ -78,6 +78,18 @@ a:focus-visible { outline: 2px solid #eccfff; outline-offset: 3px; }
   height: 100%;
   object-fit: cover;
   pointer-events: none;
-  filter: brightness(.52);
+  filter: brightness(.85);
 }
 main { position: relative; }
+
+#background-toggle {
+  margin-top: 16px;
+  padding: 8px 12px;
+  border: 1px solid #ba91dd77;
+  border-radius: 8px;
+  background: #271937;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#background-toggle:focus-visible { outline: 2px solid #eccfff; outline-offset: 3px; }
