@@ -1,17 +1,25 @@
 const video = document.querySelector(".background-video");
-const button = document.querySelector("#background-toggle");
-const status = document.querySelector("#background-status");
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const showFallback = () => document.body.classList.remove("video-playing");
 
-button.addEventListener("click", async () => {
-  status.textContent = "";
-  video.hidden = false;
-  video.muted = true;
-  try {
-    await video.play();
-    document.body.classList.add("video-playing");
-    button.textContent = "Background playing";
-  } catch {
-    video.hidden = true;
-    status.textContent = "වීඩියෝව play කරන්න බැරි වුණා.";
-  }
+video.addEventListener("playing", () => {
+  if (!motion.matches) document.body.classList.add("video-playing");
 });
+for (const event of ["pause", "waiting", "error"]) {
+  video.addEventListener(event, showFallback);
+}
+
+function updateBackground() {
+  if (motion.matches) {
+    showFallback();
+    video.pause();
+    video.hidden = true;
+    return;
+  }
+  video.muted = true;
+  video.hidden = false;
+  video.play().catch(showFallback);
+}
+
+motion.addEventListener("change", updateBackground);
+updateBackground();
