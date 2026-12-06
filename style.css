@@ -81,3 +81,16 @@ a:focus-visible { outline: 2px solid #eccfff; outline-offset: 3px; }
   filter: brightness(.85);
 }
 main { position: relative; }
+
+.background-video { opacity: 0; }
+.video-playing .background-video { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.video-playing)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: url("./car-fallback.webp") center / cover no-repeat;
+  }
+}

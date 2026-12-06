@@ -3,6 +3,7 @@ const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 async function updateBackground() {
   if (motionPreference.matches) {
+    document.body.classList.remove("video-playing");
     video.pause();
     video.hidden = true;
     return;
@@ -17,5 +18,11 @@ async function updateBackground() {
   }
 }
 
+video.addEventListener("playing", () => {
+  if (!motionPreference.matches) document.body.classList.add("video-playing");
+});
+for (const eventName of ["error", "pause", "waiting"]) {
+  video.addEventListener(eventName, () => document.body.classList.remove("video-playing"));
+}
 motionPreference.addEventListener("change", updateBackground);
 updateBackground();
