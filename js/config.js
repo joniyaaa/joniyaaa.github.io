@@ -10,7 +10,7 @@ const CONFIG = {
   profileName: "JONIYA",
   nameTooltip: "@joniyaaa",
   nameEffect:    "noise",         // "noise" = TV interference | "none" = plain text
-  statusText: "මගේ YouTube channel එක සහ වෙබ් ව්‍යාපෘති මෙතැනින් බලන්න.",
+  statusText: "Check out my YouTube channel and web projects.",
   tabTitle: "@joniyaaa",
   entrySymbol:   "⛧",            // symbol shown on the entry screen
 
