@@ -75,23 +75,30 @@ document.addEventListener("DOMContentLoaded", () => {
   document.documentElement.style.setProperty("--icon-glow-color",    CONFIG.iconGlowColor);
 
   const socialContainer = document.getElementById("social-links");
-  CONFIG.socialLinks.forEach((link) => {
+  CONFIG.socialLinks.filter((link) => link?.url && link.name).forEach((link) => {
     const a = document.createElement("a");
     a.href   = link.url;
     a.target = "_blank";
     a.rel    = "noopener noreferrer";
     a.title  = link.name;
 
-    const icon = document.createElement("img");
-    icon.className = "social-icon";
-    icon.src = link.icon;
-    icon.alt = link.name;
-
-    a.appendChild(icon);
+    if (link.icon) {
+      const icon = document.createElement("img");
+      icon.className = "social-icon";
+      icon.src = link.icon;
+      icon.alt = link.name;
+      a.appendChild(icon);
+    } else {
+      a.textContent = link.name;
+      a.style.color = "#c9dcff";
+    }
     socialContainer.appendChild(a);
   });
 
   // -- Discord presence --
+  if (!CONFIG.discordUsername) {
+    document.getElementById("discord-presence").style.display = "none";
+  }
   document.getElementById("discord-username").textContent = CONFIG.discordUsername;
   document.getElementById("discord-activity").textContent = CONFIG.discordStatus;
   document.getElementById("discord-avatar").src           = CONFIG.discordAvatar;
@@ -127,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
     e.currentTarget.classList.add("hidden");
 
     bgVideo.muted = false;
-    bgVideo.play();
+    bgVideo.play().catch(() => {});
 
     initParticles();
 
